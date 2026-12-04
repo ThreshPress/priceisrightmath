@@ -1,0 +1,478 @@
+{
+ "title": "The Price Is Right: Big-Ticket Edition",
+ "subtitle": "Real prices for life in Valley City, ND",
+ "questions": [
+  {
+   "type": "guess",
+   "round": "Round 1: Closest Without Going Over",
+   "points": 100,
+   "emoji": "🥚",
+   "title": "Dozen Eggs",
+   "detail": "grade A large",
+   "prompt": "What does it cost?",
+   "answer": 2.32,
+   "answerText": "$2.32",
+   "source": "BLS U.S. city average, October 2026"
+  },
+  {
+   "type": "guess",
+   "round": "Round 1: Closest Without Going Over",
+   "points": 100,
+   "emoji": "⛽",
+   "title": "1 Gallon of Gas",
+   "detail": "regular, North Dakota average",
+   "prompt": "What does it cost?",
+   "answer": 3.23,
+   "answerText": "$3.23",
+   "source": "AAA North Dakota average, Dec 4, 2026 ($3.2286)"
+  },
+  {
+   "type": "guess",
+   "round": "Round 1: Closest Without Going Over",
+   "points": 100,
+   "emoji": "🥛",
+   "title": "Gallon of Milk",
+   "detail": "whole milk",
+   "prompt": "What does it cost?",
+   "answer": 4.1,
+   "answerText": "$4.10",
+   "source": "BLS U.S. city average, October 2026"
+  },
+  {
+   "type": "guess",
+   "round": "Round 1: Closest Without Going Over",
+   "points": 100,
+   "emoji": "🥩",
+   "title": "1 lb Ground Beef",
+   "detail": "100% beef",
+   "prompt": "What does it cost?",
+   "answer": 6.69,
+   "answerText": "$6.69",
+   "source": "BLS Midwest average, October 2026"
+  },
+  {
+   "type": "guess",
+   "round": "Round 1: Closest Without Going Over",
+   "points": 100,
+   "emoji": "🎮",
+   "title": "New Video Game",
+   "detail": "big new release, standard edition",
+   "prompt": "What does it cost?",
+   "answer": 79.99,
+   "answerText": "$79.99",
+   "source": "Big new releases in 2026, e.g. GTA VI (Rockstar)"
+  },
+  {
+   "type": "guess",
+   "round": "Round 1: Closest Without Going Over",
+   "points": 100,
+   "emoji": "🏢",
+   "title": "2-Bedroom Apartment",
+   "detail": "1 month of rent in Valley City",
+   "prompt": "What does it cost?",
+   "answer": 741.0,
+   "answerText": "$741",
+   "source": "Average Valley City 2-bedroom rent, May 2026 (Apartments.com)"
+  },
+  {
+   "type": "guess",
+   "round": "Round 1: Closest Without Going Over",
+   "points": 100,
+   "emoji": "🎮",
+   "title": "Xbox Series X",
+   "detail": "1TB with disc drive, new",
+   "prompt": "What does it cost?",
+   "answer": 799.99,
+   "answerText": "$799.99",
+   "source": "Microsoft U.S. price since Aug 1, 2026 (Game Informer, Pure Xbox)"
+  },
+  {
+   "type": "guess",
+   "round": "Round 1: Closest Without Going Over",
+   "points": 100,
+   "emoji": "📱",
+   "title": "iPhone 18 Pro",
+   "detail": "256GB, new",
+   "prompt": "What does it cost?",
+   "answer": 1199.0,
+   "answerText": "$1,199",
+   "source": "Apple U.S. starting price, Sept 2026 (MacRumors)"
+  },
+  {
+   "type": "guess",
+   "round": "Round 1: Closest Without Going Over",
+   "points": 100,
+   "emoji": "🎓",
+   "title": "1 Year at VCSU",
+   "detail": "tuition + fees, ND resident",
+   "prompt": "What does it cost?",
+   "answer": 9008.0,
+   "answerText": "$9,008",
+   "source": "Valley City State University, 2025-26 (Bank of North Dakota College Cost Sheet)"
+  },
+  {
+   "type": "choice",
+   "round": "Round 2: Higher or Lower",
+   "points": 100,
+   "emoji": "⚖️",
+   "title": "Which costs MORE?",
+   "prompt": "Tap A or B",
+   "options": [
+    {
+     "key": "A",
+     "emoji": "🥛",
+     "name": "Gallon of Milk",
+     "detail": "whole milk",
+     "priceText": "$4.10"
+    },
+    {
+     "key": "B",
+     "emoji": "⛽",
+     "name": "1 Gallon of Gas",
+     "detail": "regular, North Dakota average",
+     "priceText": "$3.23"
+    }
+   ],
+   "answer": "A",
+   "answerText": "Gallon of Milk costs more",
+   "source": "BLS U.S. city average, October 2026; AAA North Dakota average, Dec 4, 2026 ($3.2286)"
+  },
+  {
+   "type": "choice",
+   "round": "Round 2: Higher or Lower",
+   "points": 100,
+   "emoji": "⚖️",
+   "title": "Which costs MORE?",
+   "prompt": "Tap A or B",
+   "options": [
+    {
+     "key": "A",
+     "emoji": "🥔",
+     "name": "Bag of Potato Chips",
+     "detail": "16 oz",
+     "priceText": "$6.03"
+    },
+    {
+     "key": "B",
+     "emoji": "🥩",
+     "name": "1 lb Ground Beef",
+     "detail": "100% beef",
+     "priceText": "$6.69"
+    }
+   ],
+   "answer": "B",
+   "answerText": "1 lb Ground Beef costs more",
+   "source": "BLS Midwest average, October 2026; BLS Midwest average, October 2026"
+  },
+  {
+   "type": "choice",
+   "round": "Round 2: Higher or Lower",
+   "points": 100,
+   "emoji": "⚖️",
+   "title": "Which costs MORE?",
+   "prompt": "Tap A or B",
+   "options": [
+    {
+     "key": "A",
+     "emoji": "🎮",
+     "name": "Xbox Series X + New Game",
+     "detail": "$799.99 + $79.99",
+     "priceText": "$879.98"
+    },
+    {
+     "key": "B",
+     "emoji": "📱",
+     "name": "iPhone 18 Pro",
+     "detail": "256GB, new",
+     "priceText": "$1,199"
+    }
+   ],
+   "answer": "B",
+   "answerText": "iPhone 18 Pro costs more",
+   "source": "Microsoft and Rockstar U.S. prices, 2026; Apple U.S. starting price, Sept 2026 (MacRumors)"
+  },
+  {
+   "type": "choice",
+   "round": "Round 2: Higher or Lower",
+   "points": 100,
+   "emoji": "⚖️",
+   "title": "Which costs MORE?",
+   "prompt": "Tap A or B",
+   "options": [
+    {
+     "key": "A",
+     "emoji": "🚙",
+     "name": "Average Used Car",
+     "detail": "U.S. average listing price",
+     "priceText": "$27,133"
+    },
+    {
+     "key": "B",
+     "emoji": "🚗",
+     "name": "New Toyota Corolla",
+     "detail": "2027 LE sedan, base price",
+     "priceText": "$24,620"
+    }
+   ],
+   "answer": "A",
+   "answerText": "Average Used Car costs more",
+   "source": "Cox Automotive, October 2026; Kelley Blue Book starting sticker price incl. destination"
+  },
+  {
+   "type": "choice",
+   "round": "Round 2: Higher or Lower",
+   "points": 100,
+   "emoji": "⚖️",
+   "title": "Which costs MORE?",
+   "prompt": "Tap A or B",
+   "options": [
+    {
+     "key": "A",
+     "emoji": "🏢",
+     "name": "1 Year of Rent",
+     "detail": "2-bedroom in Valley City (12 × $741)",
+     "priceText": "$8,892"
+    },
+    {
+     "key": "B",
+     "emoji": "🎓",
+     "name": "1 Year at VCSU",
+     "detail": "tuition + fees, ND resident",
+     "priceText": "$9,008"
+    }
+   ],
+   "answer": "B",
+   "answerText": "1 Year at VCSU costs more",
+   "source": "12 × average 2-bedroom rent, May 2026 (Apartments.com); Valley City State University, 2025-26 (Bank of North Dakota College Cost Sheet)"
+  },
+  {
+   "type": "choice",
+   "round": "Round 2: Higher or Lower",
+   "points": 100,
+   "emoji": "⚖️",
+   "title": "Which costs MORE?",
+   "prompt": "Tap A or B",
+   "options": [
+    {
+     "key": "A",
+     "emoji": "🚘",
+     "name": "Average New Vehicle",
+     "detail": "what U.S. buyers paid",
+     "priceText": "$51,109"
+    },
+    {
+     "key": "B",
+     "emoji": "🛻",
+     "name": "New Ford F-150",
+     "detail": "2027 XL Regular Cab, base price",
+     "priceText": "$40,585"
+    }
+   ],
+   "answer": "A",
+   "answerText": "Average New Vehicle costs more",
+   "source": "Kelley Blue Book average transaction price, October 2026; Kelley Blue Book starting price incl. destination"
+  },
+  {
+   "type": "choice",
+   "round": "Round 2: Higher or Lower",
+   "points": 100,
+   "emoji": "⚖️",
+   "title": "Which costs MORE?",
+   "prompt": "Tap A or B",
+   "options": [
+    {
+     "key": "A",
+     "emoji": "🏡",
+     "name": "Valley City House",
+     "detail": "median sale price",
+     "priceText": "$192,000"
+    },
+    {
+     "key": "B",
+     "emoji": "🚗",
+     "name": "4 New Vehicles",
+     "detail": "4 × the average new vehicle",
+     "priceText": "$204,436"
+    }
+   ],
+   "answer": "B",
+   "answerText": "4 New Vehicles costs more",
+   "source": "TopHap market report for 58072, Aug 2026 (12-month median sale price); 4 × Kelley Blue Book Oct 2026 average ($51,109)"
+  },
+  {
+   "type": "exact",
+   "round": "Round 3: Add the Tax",
+   "points": 200,
+   "emoji": "🛒",
+   "title": "Milk + Eggs + Bread",
+   "detail": "$4.10 + $2.32 + $1.86",
+   "price": "$8.28",
+   "hint": "Groceries in North Dakota… is there tax?",
+   "prompt": "What is the TOTAL price with tax?",
+   "answer": 8.28,
+   "answerText": "$8.28",
+   "explain": "Groceries are tax-free in ND, so the total is just the price.",
+   "source": "BLS averages, October 2026 (bread $1.86/lb U.S. average)"
+  },
+  {
+   "type": "exact",
+   "round": "Round 3: Add the Tax",
+   "points": 200,
+   "emoji": "🎮",
+   "title": "New Video Game",
+   "detail": "big new release, standard edition",
+   "price": "$79.99",
+   "hint": "Valley City sales tax: 7.5% (price × 0.075)",
+   "prompt": "What is the TOTAL price with tax?",
+   "answer": 85.99,
+   "answerText": "$85.99",
+   "explain": "$79.99 × 0.075 = $5.99925 → tax $6.00",
+   "source": "Big new releases in 2026, e.g. GTA VI (Rockstar)"
+  },
+  {
+   "type": "exact",
+   "round": "Round 3: Add the Tax",
+   "points": 200,
+   "emoji": "🎮",
+   "title": "Xbox Series S",
+   "detail": "512GB, new",
+   "price": "$499.99",
+   "hint": "Valley City sales tax: 7.5% (price × 0.075)",
+   "prompt": "What is the TOTAL price with tax?",
+   "answer": 537.49,
+   "answerText": "$537.49",
+   "explain": "$499.99 × 0.075 = $37.49925 → tax $37.50",
+   "source": "Microsoft U.S. price since Aug 1, 2026 (Gematsu)"
+  },
+  {
+   "type": "exact",
+   "round": "Round 3: Add the Tax",
+   "points": 200,
+   "emoji": "🎮",
+   "title": "Xbox Series X",
+   "detail": "1TB with disc drive, new",
+   "price": "$799.99",
+   "hint": "Valley City sales tax: 7.5% (price × 0.075)",
+   "prompt": "What is the TOTAL price with tax?",
+   "answer": 859.99,
+   "answerText": "$859.99",
+   "explain": "$799.99 × 0.075 = $59.99925 → tax $60.00",
+   "source": "Microsoft U.S. price since Aug 1, 2026 (Game Informer, Pure Xbox)"
+  },
+  {
+   "type": "exact",
+   "round": "Round 3: Add the Tax",
+   "points": 200,
+   "emoji": "📱",
+   "title": "iPhone 18 Pro",
+   "detail": "256GB, new",
+   "price": "$1,199.00",
+   "hint": "Valley City sales tax: 7.5% (price × 0.075)",
+   "prompt": "What is the TOTAL price with tax?",
+   "answer": 1288.93,
+   "answerText": "$1,288.93",
+   "explain": "$1,199.00 × 0.075 = $89.925 → tax $89.93",
+   "source": "Apple U.S. starting price, Sept 2026 (MacRumors)"
+  },
+  {
+   "type": "exact",
+   "round": "Round 3: Add the Tax",
+   "points": 200,
+   "emoji": "🚗",
+   "title": "New Toyota Corolla",
+   "detail": "2027 LE sedan, base price",
+   "price": "$24,620.00",
+   "hint": "North Dakota vehicle tax: 5% (price × 0.05)",
+   "prompt": "What is the TOTAL price with tax?",
+   "answer": 25851.0,
+   "answerText": "$25,851.00",
+   "explain": "$24,620.00 × 0.05 = $1,231.00 → tax $1,231.00",
+   "source": "Kelley Blue Book starting sticker price incl. destination"
+  },
+  {
+   "type": "exact",
+   "round": "Round 3: Add the Tax",
+   "points": 200,
+   "emoji": "🛻",
+   "title": "New Ford F-150",
+   "detail": "2027 XL Regular Cab, base price",
+   "price": "$40,585.00",
+   "hint": "North Dakota vehicle tax: 5% (price × 0.05)",
+   "prompt": "What is the TOTAL price with tax?",
+   "answer": 42614.25,
+   "answerText": "$42,614.25",
+   "explain": "$40,585.00 × 0.05 = $2,029.25 → tax $2,029.25",
+   "source": "Kelley Blue Book starting price incl. destination"
+  },
+  {
+   "type": "guess",
+   "round": "Showcase Showdown",
+   "points": 500,
+   "emoji": "🏆",
+   "title": "Starting Out in Valley City",
+   "detail": "Your first year on your own: an apartment, a car to get to work, and a little fun.",
+   "prompt": "Bid on the TOTAL price of everything (no tax)",
+   "items": [
+    {
+     "emoji": "🏢",
+     "name": "1 Year of Rent",
+     "detail": "2-bedroom in Valley City (12 × $741)",
+     "priceText": "$8,892"
+    },
+    {
+     "emoji": "🚙",
+     "name": "Average Used Car",
+     "detail": "U.S. average listing price",
+     "priceText": "$27,133"
+    },
+    {
+     "emoji": "🎮",
+     "name": "Xbox Series X",
+     "detail": "1TB with disc drive, new",
+     "priceText": "$799.99"
+    },
+    {
+     "emoji": "🎮",
+     "name": "New Video Game",
+     "detail": "big new release, standard edition",
+     "priceText": "$79.99"
+    }
+   ],
+   "answer": 36904.98,
+   "answerText": "$36,904.98",
+   "source": "See each item"
+  },
+  {
+   "type": "guess",
+   "round": "Showcase Showdown",
+   "points": 500,
+   "emoji": "🏆",
+   "title": "The Dream Package",
+   "detail": "A house of your own, a brand-new pickup, and the newest phone.",
+   "prompt": "Bid on the TOTAL price of everything (no tax)",
+   "items": [
+    {
+     "emoji": "🏡",
+     "name": "Valley City House",
+     "detail": "median sale price",
+     "priceText": "$192,000"
+    },
+    {
+     "emoji": "🛻",
+     "name": "New Ford F-150",
+     "detail": "2027 XL Regular Cab, base price",
+     "priceText": "$40,585"
+    },
+    {
+     "emoji": "📱",
+     "name": "iPhone 18 Pro",
+     "detail": "256GB, new",
+     "priceText": "$1,199"
+    }
+   ],
+   "answer": 233784.0,
+   "answerText": "$233,784.00",
+   "source": "See each item"
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Play: The Price Is Right</title>
+<style>
+  :root { --dk:#24104A; --pu:#4B2A8C; --gold:#F2B705; --pink:#E83F6F; --tint:#F4F0FA; --soft:#CFC4EA; --green:#2E7D32; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; min-height:100%; background:var(--dk); color:#fff; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 620px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 18px 40px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:10px; font-weight:700; }
+  .brand { color:var(--gold); letter-spacing:.12em; font-size:13px; text-transform:uppercase; }
+  .me { font-size:14px; color:var(--soft); text-align:right; }
+  .me b { color:#fff; }
+  h1 { font-family: "Bookman Old Style", Georgia, serif; font-size: 34px; margin: 26px 0 6px; line-height:1.1; }
+  .sub { color: var(--soft); margin: 0 0 22px; }
+  .card { background:#fff; color:var(--dk); border-radius:20px; padding:22px; margin-top:18px; box-shadow:0 8px 24px rgba(0,0,0,.3); }
+  .round { color:var(--gold); font-size:13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-top:22px; }
+  .emoji { font-size: 56px; line-height:1; text-align:center; }
+  .title { font-family:"Bookman Old Style", Georgia, serif; font-size:28px; font-weight:800; text-align:center; margin:10px 0 4px; }
+  .detail { text-align:center; color:#6B5F8A; font-size:16px; }
+  .price { text-align:center; font-family:"Bookman Old Style", Georgia, serif; font-size:30px; font-weight:800; color:var(--pu); margin-top:8px; }
+  .hint { background:#FDF3D0; border-radius:12px; padding:10px 12px; margin-top:12px; font-size:15px; color:var(--dk); text-align:center; }
+  .prompt { font-size:20px; font-weight:800; margin:22px 0 10px; }
+  .items { display:grid; gap:8px; margin-top:12px; }
+  .item { display:flex; align-items:center; gap:12px; background:var(--tint); border-radius:12px; padding:10px 12px; }
+  .item .e { font-size:28px; }
+  .item .n { font-weight:700; }
+  .item .d { font-size:13px; color:#6B5F8A; }
+  .item .p { margin-left:auto; font-weight:800; color:var(--pu); white-space:nowrap; }
+  label { display:block; font-weight:700; margin-bottom:8px; }
+  .money { display:flex; align-items:center; background:#fff; border-radius:16px; padding:0 16px; border:4px solid var(--gold); }
+  .money span { color:var(--dk); font-size:34px; font-weight:800; }
+  input { width:100%; font-size:34px; font-weight:800; border:0; outline:0; padding:14px 8px; color:var(--dk); background:transparent; font-family:inherit; }
+  input.name { font-size:24px; background:#fff; border-radius:14px; padding:16px; border:4px solid var(--gold); }
+  button { font: inherit; border:0; cursor:pointer; }
+  .go { width:100%; margin-top:14px; background:var(--gold); color:var(--dk); font-size:24px; font-weight:900; padding:18px; border-radius:16px; }
+  .go:disabled { opacity:.5; }
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .choice { background:#fff; color:var(--dk); border-radius:18px; padding:16px 10px; text-align:center; border:5px solid transparent; }
+  .choice .k { display:inline-block; width:38px; height:38px; line-height:38px; border-radius:50%; background:var(--pu); color:var(--gold); font-weight:900; font-size:20px; }
+  .choice .e { font-size:40px; margin:8px 0 2px; }
+  .choice .n { font-weight:800; font-size:17px; }
+  .choice .d { font-size:13px; color:#6B5F8A; margin-top:2px; }
+  .choice .p { font-weight:900; color:var(--pu); font-size:20px; margin-top:6px; }
+  .choice.sel { border-color:var(--gold); box-shadow:0 0 0 4px rgba(242,183,5,.35); }
+  .choice.right { border-color:var(--green); }
+  .status { margin-top:16px; padding:16px; border-radius:16px; font-size:19px; font-weight:800; text-align:center; }
+  .status.locked { background:var(--pu); }
+  .status.win { background:var(--green); }
+  .status.lose { background:var(--pink); }
+  .status.wait { background:rgba(255,255,255,.08); color:var(--soft); font-weight:600; }
+  .answer { font-family:"Bookman Old Style", Georgia, serif; font-size:40px; font-weight:900; color:var(--gold); text-align:center; margin-top:16px; }
+  .explain { text-align:center; color:var(--soft); margin-top:6px; }
+  .err { color:#FFB3C4; font-weight:700; margin-top:10px; min-height:1.3em; }
+  .big { font-size:64px; text-align:center; margin-top:30px; }
+  .center { text-align:center; }
+  @media (min-width: 700px) and (min-height: 800px) { .wrap { zoom: 1.3; } }
+  .conn { position:fixed; bottom:10px; left:50%; transform:translateX(-50%); background:var(--pink); padding:8px 14px; border-radius:20px; font-size:14px; font-weight:700; display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand">The Price Is Right</div><div class="me" id="me"></div></header>
+  <main id="app"><p class="sub" style="margin-top:40px">Loading…</p></main>
+</div>
+<div class="conn" id="conn">Reconnecting…</div>
+<script>
+"use strict";
+const $app = document.getElementById("app"), $me = document.getElementById("me"), $conn = document.getElementById("conn");
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+let myId = store.get("pir_id"), view = null, es = null, draft = "", pickedChoice = null, lastQ = null, sending = false, errMsg = "";
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v !== undefined && v !== null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "Something went wrong");
+  return j;
+}
+function connect() {
+  if (es) es.close();
+  es = new EventSource("/events?role=player&id=" + encodeURIComponent(myId || ""));
+  es.onmessage = (m) => { $conn.style.display = "none"; view = JSON.parse(m.data); if (view.known === false && myId) { myId = null; } render(); };
+  es.onerror = () => { $conn.style.display = "block"; };
+}
+
+function renderJoin() {
+  const input = el("input", { class: "name", placeholder: "Your first name", maxlength: "20", autocomplete: "off", autocapitalize: "words", enterkeyhint: "go" });
+  const err = el("div", { class: "err" });
+  const btn = el("button", { class: "go", onclick: join }, "Join the game");
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") join(); });
+  async function join() {
+    btn.disabled = true; err.textContent = "";
+    try { const j = await post("/api/join", { name: input.value }); myId = j.id; store.set("pir_id", myId); connect(); }
+    catch (e) { err.textContent = e.message; btn.disabled = false; }
+  }
+  $app.replaceChildren(
+    el("h1", {}, "Come on down!"),
+    el("p", { class: "sub" }, "Type your name to join The Price Is Right."),
+    el("label", {}, "Your name"), input, btn, err);
+  setTimeout(() => input.focus(), 50);
+}
+
+function questionCard(q) {
+  const card = el("div", { class: "card" });
+  if (q.type !== "choice") {
+    card.append(el("div", { class: "emoji" }, q.emoji), el("div", { class: "title" }, q.title), el("div", { class: "detail" }, q.detail));
+    if (q.price) card.append(el("div", { class: "price" }, q.price));
+    if (q.hint) card.append(el("div", { class: "hint" }, q.hint));
+    if (q.items) card.append(el("div", { class: "items" }, q.items.map((i) =>
+      el("div", { class: "item" }, el("span", { class: "e" }, i.emoji), el("div", {}, el("div", { class: "n" }, i.name), el("div", { class: "d" }, i.detail)), i.priceText ? el("span", { class: "p" }, i.priceText) : null))));
+  } else {
+    card.append(el("div", { class: "title" }, q.title));
+  }
+  return card;
+}
+
+function render() {
+  if (!myId || !view || view.known === false) { $me.textContent = ""; return renderJoin(); }
+  $me.replaceChildren(el("b", {}, view.name), el("br"), `${view.score} pts`, view.playerCount > 1 ? ` · #${view.rank} of ${view.playerCount}` : "");
+  const q = view.question;
+  if (view.phase === "lobby" || !q) {
+    return $app.replaceChildren(el("div", { class: "big" }, "🛒"), el("h1", { class: "center" }, `You're in, ${view.name}!`),
+      el("p", { class: "sub center" }, "Watch the big screen. The first question is coming up."));
+  }
+  if (view.phase === "final") {
+    return $app.replaceChildren(el("div", { class: "big" }, "🏆"), el("h1", { class: "center" }, "Game over!"),
+      el("p", { class: "sub center" }, `You finished with ${view.score} points, in place #${view.rank} of ${view.playerCount}.`));
+  }
+  if (lastQ !== q.index) { lastQ = q.index; draft = ""; pickedChoice = null; errMsg = ""; }
+
+  const parts = [el("div", { class: "round" }, `${q.round} · ${q.index + 1} of ${q.total} · ${q.points} pts`), questionCard(q)];
+  const open = view.phase === "open", revealed = view.phase === "revealed";
+
+  if (q.type === "choice") {
+    const mine = pickedChoice || (view.myAnswer || null);
+    parts.push(el("div", { class: "choices", style: "margin-top:14px" }, q.options.map((o) => {
+      const cls = "choice" + (mine === o.key ? " sel" : "") + (revealed && q.answer === o.key ? " right" : "");
+      return el("button", { class: cls, disabled: open ? null : "", onclick: () => { if (open) submit(o.key); } },
+        el("span", { class: "k" }, o.key), el("div", { class: "e" }, o.emoji), el("div", { class: "n" }, o.name), el("div", { class: "d" }, o.detail),
+        o.priceText ? el("div", { class: "p" }, o.priceText) : null);
+    })));
+  } else if (open) {
+    const input = el("input", { inputmode: "decimal", placeholder: "0.00", autocomplete: "off", enterkeyhint: "done", "aria-label": "Your answer in dollars" });
+    input.value = draft;
+    input.addEventListener("input", () => { draft = input.value; });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(input.value); });
+    parts.push(el("div", { class: "prompt" }, q.prompt), el("div", { class: "money" }, el("span", {}, "$"), input),
+      el("button", { class: "go", disabled: sending ? "" : null, onclick: () => submit(input.value) }, view.myAnswer ? "Change my answer" : "Lock it in!"));
+  }
+  if (errMsg) parts.push(el("div", { class: "err" }, errMsg));
+
+  if (open && view.myAnswer) parts.push(el("div", { class: "status locked" }, `Your answer: ${view.myAnswer}`, el("div", { style: "font-size:14px;font-weight:600;margin-top:4px" }, "You can change it until the teacher locks answers.")));
+  if (open && !view.myAnswer && q.type === "choice") parts.push(el("div", { class: "status wait" }, "Tap A or B."));
+  if (view.phase === "locked") parts.push(el("div", { class: view.myAnswer ? "status locked" : "status wait" }, view.myAnswer ? `Locked in: ${view.myAnswer}` : "Answers are locked. Watch the big screen!"));
+  if (revealed) {
+    parts.push(el("div", { class: "answer" }, q.answerText));
+    if (q.explain) parts.push(el("div", { class: "explain" }, q.explain));
+    let msg, cls;
+    if (!view.myAnswer) { msg = "You didn't answer this one."; cls = "wait"; }
+    else if (view.won) { msg = `🎉 You got it! +${q.points} points`; cls = "win"; }
+    else if (view.wentOver) { msg = `You said ${view.myAnswer}. That's over the price!`; cls = "lose"; }
+    else { msg = `You said ${view.myAnswer}. Not this time!`; cls = "lose"; }
+    parts.push(el("div", { class: "status " + cls }, msg));
+  }
+  const focused = document.activeElement && document.activeElement.tagName === "INPUT";
+  $app.replaceChildren(...parts);
+  if (focused && open && q.type !== "choice") { const i = $app.querySelector("input"); if (i) { i.focus(); const n = i.value.length; i.setSelectionRange(n, n); } }
+}
+
+async function submit(value) {
+  if (sending) return;
+  sending = true; errMsg = "";
+  if (view.question.type === "choice") pickedChoice = value;
+  try { await post("/api/answer", { id: myId, value }); if (document.activeElement) document.activeElement.blur(); }
+  catch (e) { errMsg = e.message; if (/join again/i.test(e.message)) { myId = null; store.set("pir_id", ""); } }
+  sending = false; render();
+}
+
+connect();
+</script>
+</body>
+</html>

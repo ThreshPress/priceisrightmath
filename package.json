@@ -1,0 +1,10 @@
+{
+  "name": "price-is-right-live",
+  "version": "1.0.0",
+  "description": "Live classroom Price Is Right game: students join by QR code on their iPads, the teacher screen shows guesses.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "private": true
+}

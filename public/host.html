@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teacher screen: The Price Is Right</title>
+<style>
+  :root { --dk:#24104A; --pu:#4B2A8C; --pu2:#3A1F70; --gold:#F2B705; --pink:#E83F6F; --tint:#F4F0FA; --soft:#CFC4EA; --green:#2E9D45; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--dk); color:#fff; font-family:-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { display:flex; flex-direction:column; }
+  .serif { font-family:"Bookman Old Style", Georgia, serif; }
+  .top { display:flex; align-items:center; gap:16px; padding:14px 22px; }
+  .brand { color:var(--gold); font-weight:800; letter-spacing:.14em; text-transform:uppercase; font-size:14px; }
+  .round { font-weight:700; color:var(--soft); }
+  .spacer { flex:1; }
+  .pill { background:rgba(255,255,255,.1); border-radius:20px; padding:6px 12px; font-weight:700; font-size:14px; }
+  .miniqr { display:flex; align-items:center; gap:10px; background:#fff; color:var(--dk); border-radius:12px; padding:6px 10px 6px 6px; font-weight:700; font-size:13px; }
+  .miniqr img { width:54px; height:54px; display:block; }
+  main { flex:1; display:flex; gap:22px; padding:6px 22px 14px; min-height:0; }
+  .stage { flex:1.35; display:flex; flex-direction:column; min-width:0; }
+  .side { flex:1; background:rgba(255,255,255,.06); border-radius:20px; padding:16px; display:flex; flex-direction:column; min-width:0; min-height:0; }
+  .card { background:#fff; color:var(--dk); border-radius:24px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+  .emoji { font-size:84px; line-height:1; text-align:center; }
+  .qtitle { font-size:44px; font-weight:800; text-align:center; margin:12px 0 4px; line-height:1.1; }
+  .qdetail { text-align:center; color:#6B5F8A; font-size:20px; }
+  .qprice { text-align:center; font-size:40px; font-weight:800; color:var(--pu); margin-top:8px; }
+  .hint { background:#FDF3D0; border-radius:12px; padding:10px; margin-top:12px; text-align:center; font-size:18px; }
+  .prompt { font-size:22px; font-weight:800; color:var(--gold); margin:16px 2px 0; text-align:center; }
+  .items { display:grid; gap:10px; margin-top:14px; }
+  .item { display:flex; align-items:center; gap:14px; background:var(--tint); border-radius:14px; padding:10px 14px; }
+  .item .e { font-size:34px; } .item .n { font-weight:800; font-size:19px; } .item .d { font-size:14px; color:#6B5F8A; }
+  .item .p { margin-left:auto; font-weight:900; color:var(--pu); font-size:22px; }
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:6px; }
+  .choice { background:#fff; color:var(--dk); border-radius:22px; padding:18px; text-align:center; border:6px solid transparent; position:relative; }
+  .choice.right { border-color:var(--gold); }
+  .choice .k { display:inline-block; width:46px; height:46px; line-height:46px; border-radius:50%; background:var(--pu); color:var(--gold); font-weight:900; font-size:24px; }
+  .choice .e { font-size:64px; margin:6px 0; } .choice .n { font-weight:800; font-size:24px; } .choice .d { color:#6B5F8A; font-size:15px; margin-top:2px; }
+  .choice .p { font-size:32px; font-weight:900; color:var(--pu); margin-top:8px; }
+  .choice .count { position:absolute; top:12px; right:14px; background:var(--tint); color:var(--pu); border-radius:14px; padding:4px 10px; font-weight:800; }
+  .choice .tag { position:absolute; top:-16px; left:50%; transform:translateX(-50%); background:var(--pink); color:#fff; font-weight:900; border-radius:12px; padding:4px 14px; }
+  .reveal { margin-top:16px; background:var(--gold); color:var(--dk); border-radius:20px; padding:12px 18px; text-align:center; }
+  .reveal .lbl { font-weight:800; letter-spacing:.1em; text-transform:uppercase; font-size:14px; }
+  .reveal .v { font-size:56px; font-weight:900; line-height:1.1; }
+  .reveal .x { font-size:16px; font-weight:600; }
+  .sidehead { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; }
+  .sidehead h2 { margin:0; font-size:22px; }
+  .sidehead .c { color:var(--gold); font-weight:800; font-size:20px; }
+  .list { overflow:auto; display:flex; flex-direction:column; gap:6px; min-height:0; }
+  .row { display:flex; justify-content:space-between; gap:10px; background:rgba(255,255,255,.08); border-radius:10px; padding:9px 12px; font-size:19px; font-weight:700; }
+  .row .v { font-variant-numeric:tabular-nums; }
+  .row.win { background:var(--green); }
+  .row.over { opacity:.55; } .row.over .v { text-decoration:line-through; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start; overflow:auto; }
+  .chip { background:rgba(255,255,255,.12); border-radius:16px; padding:6px 12px; font-weight:700; font-size:17px; }
+  .chip.done { background:var(--pu); }
+  .empty { color:var(--soft); font-style:italic; margin-top:8px; }
+  .bar { display:flex; gap:10px; padding:12px 22px calc(12px + env(safe-area-inset-bottom)); background:rgba(0,0,0,.25); align-items:center; flex-wrap:wrap; }
+  button { font:inherit; border:0; border-radius:14px; padding:14px 20px; font-weight:800; font-size:18px; cursor:pointer; background:rgba(255,255,255,.14); color:#fff; }
+  button.primary { background:var(--gold); color:var(--dk); }
+  button.pink { background:var(--pink); }
+  button:disabled { opacity:.35; cursor:default; }
+  .lobby { flex:1; display:flex; gap:30px; align-items:center; padding:10px 30px; min-height:0; }
+  .qrbig { background:#fff; border-radius:24px; padding:16px; width:min(44vh, 40vw); }
+  .qrbig img { width:100%; display:block; }
+  .lobby h1 { font-size:52px; margin:0 0 6px; }
+  .url { font-size:24px; font-weight:800; color:var(--gold); word-break:break-all; }
+  .board { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px; }
+  .lb { width:min(760px, 92vw); display:flex; flex-direction:column; gap:8px; }
+  .lb .row { font-size:24px; padding:12px 18px; }
+  .lb .row:nth-child(1) { background:var(--gold); color:var(--dk); }
+  .lb .row:nth-child(2) { background:#C9C3D9; color:var(--dk); }
+  .lb .row:nth-child(3) { background:#D9A066; color:var(--dk); }
+  .gate { margin:auto; width:min(420px, 90vw); text-align:center; }
+  .gate input { width:100%; font-size:32px; text-align:center; border-radius:14px; border:4px solid var(--gold); padding:12px; margin:14px 0; letter-spacing:.3em; }
+  .err { color:#FFB3C4; font-weight:700; min-height:1.3em; }
+  .conn { position:fixed; top:10px; left:50%; transform:translateX(-50%); background:var(--pink); padding:8px 14px; border-radius:20px; font-weight:700; display:none; z-index:5; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="conn" id="conn">Reconnecting…</div>
+<script>
+"use strict";
+const root = document.getElementById("root"), $conn = document.getElementById("conn");
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+let pin = new URLSearchParams(location.search).get("pin") || store.get("pir_pin") || "";
+let view = null, es = null, showBoard = false, confirmReset = false;
+const joinUrl = location.origin + "/";
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (v !== undefined && v !== null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+async function act(action, extra) {
+  const r = await fetch("/api/host", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ pin, action }, extra || {})) });
+  if (r.status === 403) { pin = ""; store.set("pir_pin", ""); renderGate("That PIN didn't work."); }
+  return r.ok;
+}
+function connect() {
+  if (es) es.close();
+  es = new EventSource("/events?role=host&pin=" + encodeURIComponent(pin));
+  es.onmessage = (m) => { $conn.style.display = "none"; view = JSON.parse(m.data); render(); };
+  es.onerror = () => { $conn.style.display = "block"; };
+}
+function renderGate(msg) {
+  if (es) { es.close(); es = null; }
+  const input = el("input", { inputmode: "numeric", autocomplete: "off", placeholder: "PIN" });
+  const err = el("div", { class: "err" }, msg || "");
+  async function go() {
+    pin = input.value.trim();
+    const r = await fetch("/api/host", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin, action: "check" }) });
+    if (r.ok) { store.set("pir_pin", pin); connect(); } else err.textContent = "That PIN didn't work.";
+  }
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  root.replaceChildren(el("div", { class: "gate" }, el("div", { class: "brand" }, "Teacher screen"),
+    el("h1", { class: "serif" }, "The Price Is Right"), el("p", {}, "Enter your teacher PIN to run the game."), input,
+    el("button", { class: "primary", onclick: go, style: "width:100%" }, "Open teacher screen"), err));
+  input.focus();
+}
+
+function questionStage(v) {
+  const q = v.question, revealed = v.phase === "revealed";
+  const stage = el("div", { class: "stage" });
+  if (q.type === "choice") {
+    stage.append(el("div", { class: "qtitle serif", style: "color:#fff;margin-top:4px" }, q.title));
+    stage.append(el("div", { class: "choices" }, q.options.map((o, i) => el("div", { class: "choice" + (revealed && q.answer === o.key ? " right" : "") },
+      revealed && q.answer === o.key ? el("span", { class: "tag" }, "HIGHER!") : null,
+      v.choiceCounts ? el("span", { class: "count" }, `${v.choiceCounts[i]} picked`) : null,
+      el("span", { class: "k" }, o.key), el("div", { class: "e" }, o.emoji), el("div", { class: "n" }, o.name), el("div", { class: "d" }, o.detail),
+      o.priceText ? el("div", { class: "p serif" }, o.priceText) : null))));
+  } else {
+    const card = el("div", { class: "card" }, el("div", { class: "emoji" }, q.emoji), el("div", { class: "qtitle serif" }, q.title), el("div", { class: "qdetail" }, q.detail));
+    if (q.price) card.append(el("div", { class: "qprice serif" }, q.price));
+    if (q.hint) card.append(el("div", { class: "hint" }, q.hint));
+    if (q.items) card.append(el("div", { class: "items" }, q.items.map((i) => el("div", { class: "item" }, el("span", { class: "e" }, i.emoji),
+      el("div", {}, el("div", { class: "n" }, i.name), el("div", { class: "d" }, i.detail)), i.priceText ? el("span", { class: "p serif" }, i.priceText) : null))));
+    stage.append(card);
+  }
+  if (revealed) {
+    const lbl = q.type === "guess" ? "Actual price" : q.type === "exact" ? "Total with tax" : "Answer";
+    stage.append(el("div", { class: "reveal" }, el("div", { class: "lbl" }, lbl), el("div", { class: "v serif" }, q.answerText),
+      q.explain ? el("div", { class: "x" }, q.explain) : null,
+      el("div", { class: "x" }, v.winnersCount ? `${v.winnersCount} ${v.winnersCount === 1 ? "player wins" : "players win"} ${q.points} points!` : (q.type === "guess" ? "Everyone went over. No winner this time!" : "Nobody got it this time."))));
+  } else stage.append(el("div", { class: "prompt" }, q.type === "choice" ? "Tap A or B on your iPad!" : q.prompt));
+  return stage;
+}
+function answersSide(v) {
+  const q = v.question, showVals = v.phase === "locked" || v.phase === "revealed";
+  const side = el("div", { class: "side" }, el("div", { class: "sidehead" }, el("h2", {}, showVals ? (q.type === "choice" ? "Picks" : "Guesses") : "Answered"),
+    el("span", { class: "c" }, `${v.answeredCount} / ${v.players.length}`)));
+  if (!v.answers.length) { side.append(el("div", { class: "empty" }, v.phase === "open" ? "Waiting for answers…" : "No answers.")); return side; }
+  if (!showVals) {
+    const done = new Set(v.answers.map((a) => a.name));
+    side.append(el("div", { class: "chips" }, v.players.map((p) => el("span", { class: "chip" + (done.has(p.name) ? " done" : "") }, (done.has(p.name) ? "✓ " : "") + p.name))));
+  } else {
+    side.append(el("div", { class: "list" }, v.answers.map((a) => el("div", { class: "row" + (a.winner ? " win" : "") + (a.over ? " over" : "") },
+      el("span", {}, (a.winner ? "🏆 " : "") + a.name), el("span", { class: "v" }, a.value)))));
+  }
+  return side;
+}
+function leaderboardView(v, title) {
+  const top = v.players.slice(0, 10);
+  return el("div", { class: "board" }, el("h1", { class: "serif", style: "font-size:48px;margin:0 0 16px" }, title),
+    top.length ? el("div", { class: "lb" }, top.map((p, i) => el("div", { class: "row" }, el("span", {}, `${i + 1}. ${p.name}`), el("span", { class: "v" }, `${p.score} pts`))))
+      : el("div", { class: "empty" }, "No players yet."));
+}
+
+function render() {
+  const v = view;
+  if (!v) return;
+  const topbar = el("div", { class: "top" }, el("div", { class: "brand" }, "The Price Is Right"),
+    v.question ? el("div", { class: "round" }, `${v.question.round} · Question ${v.q + 1} of ${v.total} · ${v.question.points} pts`) : null,
+    el("div", { class: "spacer" }), el("span", { class: "pill" }, `👥 ${v.players.length} playing`),
+    v.phase !== "lobby" ? el("div", { class: "miniqr" }, el("img", { src: "/qr.svg", alt: "QR code to join" }), el("div", {}, "Scan to join", el("br"), location.host)) : null);
+
+  let body;
+  if (v.phase === "lobby") {
+    body = el("div", { class: "lobby" }, el("div", { class: "qrbig" }, el("img", { src: "/qr.svg", alt: "QR code to join the game" })),
+      el("div", { style: "flex:1;min-width:0;display:flex;flex-direction:column;max-height:100%" }, el("div", { class: "brand" }, "Come on down!"),
+        el("h1", { class: "serif" }, "Scan to join"), el("div", { style: "color:var(--soft);font-size:20px" }, "Or go to"), el("div", { class: "url" }, joinUrl),
+        el("h2", { style: "margin:24px 0 10px" }, `${v.players.length} joined`),
+        v.players.length ? el("div", { class: "chips" }, v.players.map((p) => el("span", { class: "chip done" }, p.name))) : el("div", { class: "empty" }, "Waiting for players…")));
+  } else if (v.phase === "final") {
+    body = leaderboardView(v, "🏆 Final scores");
+  } else if (showBoard) {
+    body = leaderboardView(v, "Leaderboard");
+  } else {
+    body = el("main", {}, questionStage(v), answersSide(v));
+  }
+
+  const P = v.phase, btns = [];
+  if (P === "lobby") btns.push(el("button", { class: "primary", onclick: () => act("start"), disabled: v.players.length ? null : "" }, "Start game ▶"));
+  else {
+    btns.push(el("button", { onclick: () => { showBoard = false; act("back"); }, disabled: v.q <= 0 && P !== "final" ? "" : null }, "◀ Back"));
+    if (P === "open") btns.push(el("button", { class: "primary", onclick: () => act("lock") }, "Lock & show guesses"));
+    if (P === "locked") btns.push(el("button", { onclick: () => act("unlock") }, "Reopen"), el("button", { class: "primary", onclick: () => act("reveal") }, "Reveal the price!"));
+    if (P === "revealed") btns.push(el("button", { onclick: () => act("unreveal") }, "Undo reveal"), el("button", { class: "primary", onclick: () => { showBoard = false; act("next"); } }, v.q >= v.total - 1 ? "Final scores 🏆" : "Next question ▶"));
+    if (P !== "final") btns.push(el("button", { onclick: () => { showBoard = !showBoard; render(); } }, showBoard ? "Back to question" : "Leaderboard"));
+  }
+  btns.push(el("div", { class: "spacer" }));
+  btns.push(el("button", { class: confirmReset ? "pink" : "", onclick: () => {
+    if (!confirmReset) { confirmReset = true; render(); setTimeout(() => { confirmReset = false; render(); }, 4000); }
+    else { confirmReset = false; showBoard = false; act("reset"); }
+  } }, confirmReset ? "Tap again to erase everything" : "New game"));
+
+  root.replaceChildren(el("div", { style: "display:flex;flex-direction:column;height:100vh" }, topbar, body, el("div", { class: "bar" }, btns)));
+}
+
+(async () => {
+  if (!pin) return renderGate();
+  const r = await fetch("/api/host", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin, action: "check" }) }).catch(() => null);
+  if (r && r.ok) { store.set("pir_pin", pin); connect(); } else { pin = ""; renderGate(r ? "That PIN didn't work." : "Can't reach the game server."); }
+})();
+</script>
+</body>
+</html>
